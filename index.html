@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusAI - SaaS Content & Media Studio</title>
+  <meta name="description" content="Next-Generation AI Content Studio for Text, Images, Code, and Analytics. Powered by advanced AI models.">
+  
+  <!-- Fonts: Google Fonts (Outfit & Inter & Fira Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons: FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Main Application Wrapper -->
+  <div id="app" class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo">
+            <i class="fa-solid fa-brain glow-icon"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Nexus<span class="gradient-text">AI</span></span>
+            <span class="brand-badge" id="sidebar-plan-badge">PRO</span>
+          </div>
+        </div>
+        <button id="sidebar-toggle" class="icon-btn sidebar-toggle-btn" aria-label="Toggle Sidebar">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-credits-card">
+        <div class="credits-header">
+          <span><i class="fa-solid fa-bolt text-warning"></i> AI Credits</span>
+          <span id="credit-count-badge" class="credits-value">10,000 / 10,000</span>
+        </div>
+        <div class="progress-bar">
+          <div id="credit-progress-fill" class="progress-fill" style="width: 100%;"></div>
+        </div>
+        <button id="upgrade-plan-btn" class="btn btn-sm btn-outline-glow w-100 mt-2" data-tab-target="pricing">
+          <i class="fa-solid fa-crown"></i> Upgrade Plan
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">MAIN STUDIO</div>
+        <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#text-studio" class="nav-item" data-tab="text-studio">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>AI Text Studio</span>
+        </a>
+        <a href="#image-studio" class="nav-item" data-tab="image-studio">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>AI Image Generator</span>
+          <span class="badge badge-pink">Real 8K</span>
+        </a>
+        <a href="#code-assistant" class="nav-item" data-tab="code-assistant">
+          <i class="fa-solid fa-code"></i>
+          <span>Code Assistant</span>
+        </a>
+
+        <div class="nav-section-title mt-4">MANAGEMENT</div>
+        <a href="#analytics" class="nav-item" data-tab="analytics">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Usage Analytics</span>
+        </a>
+        <a href="#pricing" class="nav-item" data-tab="pricing">
+          <i class="fa-solid fa-gem"></i>
+          <span>Subscription Plans</span>
+        </a>
+        <a href="#history" class="nav-item" data-tab="history">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Generation History</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="User Avatar" class="avatar">
+          <div class="user-info">
+            <span class="user-name" id="user-display-name">Guest User</span>
+            <span class="user-role" id="user-display-email">Sign in for full access</span>
+          </div>
+          <button id="auth-action-btn" class="icon-btn user-menu-btn" title="Account Login / Logout">
+            <i class="fa-solid fa-right-to-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Navigation Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-toggle" aria-label="Open Mobile Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="global-search" placeholder="Search templates, history, or prompts... (Ctrl + K)">
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="quick-token-meter">
+            <i class="fa-solid fa-microchip gradient-icon"></i>
+            <span>Engine: <strong>Nexus Real-API v4.5</strong></span>
+          </div>
+
+          <button id="header-login-btn" class="btn btn-sm btn-gradient">
+            <i class="fa-solid fa-user"></i> Login / Register
+          </button>
+
+          <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="content-container">
+        
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-panel active">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Welcome back, <span id="welcome-user-name">Creator</span>! 👋</h1>
+              <p class="page-subtitle">Here is your live AI activity and remaining credits.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-gradient" data-tab-target="text-studio">
+                <i class="fa-solid fa-plus"></i> New AI Generation
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon icon-indigo">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Credits Remaining</span>
+                <h3 class="stat-value text-indigo" id="dashboard-credits-val">10,000</h3>
+                <span class="stat-trend positive"><i class="fa-solid fa-check"></i> Active Account</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon icon-pink">
+                <i class="fa-solid fa-image"></i>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Real Artworks Rendered</span>
+                <h3 class="stat-value" id="stat-image-count">12</h3>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Pollinations 8K Engine</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon icon-emerald">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Code Modules Built</span>
+                <h3 class="stat-value" id="stat-code-count">8</h3>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Multi-language</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon icon-warning">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Current Plan</span>
+                <h3 class="stat-value" id="stat-plan-val">Pro Plan</h3>
+                <span class="stat-trend positive"><i class="fa-solid fa-circle-check"></i> Unlimited Access</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Main Grid -->
+          <div class="dashboard-grid mt-4">
+            
+            <!-- Quick Launcher Card -->
+            <div class="glass-card flex-2">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-rocket gradient-icon"></i> Real AI Launchers</h3>
+                <span class="badge badge-purple">Select a tool</span>
+              </div>
+              <div class="quick-launchers-grid">
+                <div class="launcher-item" data-tab-target="text-studio">
+                  <div class="launcher-icon icon-indigo"><i class="fa-solid fa-pen-nib"></i></div>
+                  <h4>AI Text Studio</h4>
+                  <p>Generate articles, email campaigns, and marketing scripts.</p>
+                </div>
+                <div class="launcher-item" data-tab-target="image-studio">
+                  <div class="launcher-icon icon-pink"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                  <h4>Real 8K Image Render</h4>
+                  <p>Generate real dynamic artworks from custom prompts.</p>
+                </div>
+                <div class="launcher-item" data-tab-target="code-assistant">
+                  <div class="launcher-icon icon-emerald"><i class="fa-solid fa-terminal"></i></div>
+                  <h4>AI Code Assistant</h4>
+                  <p>Generate clean React, Python, SQL, and JS code.</p>
+                </div>
+                <div class="launcher-item" data-tab-target="text-studio" data-template="email">
+                  <div class="launcher-icon icon-warning"><i class="fa-solid fa-envelope"></i></div>
+                  <h4>Email Generator</h4>
+                  <p>Draft high-conversion marketing emails & subject lines.</p>
+                </div>
+              </div>
+
+              <!-- Usage Overview Chart Widget -->
+              <div class="chart-section mt-4">
+                <div class="chart-header">
+                  <h4>Weekly Credit Activity</h4>
+                  <div class="chart-legend">
+                    <span class="legend-dot text-indigo">● Text Studio</span>
+                    <span class="legend-dot text-pink">● Image Generator</span>
+                    <span class="legend-dot text-emerald">● Code Assistant</span>
+                  </div>
+                </div>
+                <div class="canvas-wrapper">
+                  <canvas id="dashboard-chart" height="180"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity Sidebar -->
+            <div class="glass-card flex-1">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Live Activity</h3>
+                <a href="#history" class="text-xs text-indigo" data-tab-target="history">View All</a>
+              </div>
+              <div class="activity-feed" id="dashboard-activity-feed">
+                <!-- Activity Items dynamically injected -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- AI TEXT STUDIO VIEW -->
+        <section id="view-text-studio" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title"><i class="fa-solid fa-pen-nib gradient-icon"></i> AI Text Studio</h1>
+              <p class="page-subtitle">Craft articles, email campaigns, scripts, and social media copy effortlessly.</p>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <!-- Left Controls Panel -->
+            <div class="glass-card studio-controls">
+              
+              <div class="form-group">
+                <label><i class="fa-solid fa-layer-group"></i> Content Template</label>
+                <select id="text-template-select" class="form-select">
+                  <option value="blog">📝 Comprehensive Blog Post</option>
+                  <option value="social">📱 Social Media Caption & Hashtags</option>
+                  <option value="email">✉️ High-Converting Email Newsletter</option>
+                  <option value="youtube">📹 YouTube Script Outline</option>
+                  <option value="product">🛍️ Product Description & Selling Points</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-microchip"></i> AI Engine Model</label>
+                <div class="model-select-grid">
+                  <button class="model-chip active" data-model="gpt-4o">
+                    <strong>Nexus GPT-4o</strong>
+                    <span class="text-xs">Fast & Versatile</span>
+                  </button>
+                  <button class="model-chip" data-model="claude-35">
+                    <strong>Claude 3.5 Sonnet</strong>
+                    <span class="text-xs">Creative & Precise</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-message"></i> Topic / Prompt</label>
+                <textarea id="text-prompt-input" class="form-textarea" rows="4" placeholder="e.g. Write a comprehensive guide on how AI is revolutionizing digital marketing in 2026..."></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label><i class="fa-solid fa-sliders"></i> Tone</label>
+                  <select id="text-tone-select" class="form-select">
+                    <option value="professional">Professional</option>
+                    <option value="casual">Casual & Friendly</option>
+                    <option value="persuasive">Persuasive / Sales</option>
+                    <option value="witty">Witty & Energetic</option>
+                  </select>
+                </div>
+
+                <div class="form-group flex-1">
+                  <label><i class="fa-solid fa-ruler-horizontal"></i> Target Length</label>
+                  <select id="text-length-select" class="form-select">
+                    <option value="short">Short (~250 words)</option>
+                    <option value="medium" selected>Medium (~600 words)</option>
+                    <option value="long">Long Form (~1200 words)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="generate-text-btn" class="btn btn-gradient btn-lg w-100 mt-3">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Content (420 Credits)
+              </button>
+            </div>
+
+            <!-- Right Output Preview Panel -->
+            <div class="glass-card studio-output">
+              <div class="card-header border-bottom">
+                <div class="output-header-left">
+                  <h3>Generated Output</h3>
+                  <span id="text-status-badge" class="badge badge-indigo">Ready</span>
+                </div>
+                <div class="output-actions">
+                  <button id="copy-text-btn" class="btn btn-sm btn-dark" title="Copy to Clipboard">
+                    <i class="fa-regular fa-copy"></i> Copy
+                  </button>
+                  <button id="download-text-btn" class="btn btn-sm btn-dark" title="Export as Markdown">
+                    <i class="fa-solid fa-download"></i> Export .md
+                  </button>
+                </div>
+              </div>
+
+              <div id="text-output-container" class="output-body">
+                <div class="empty-state">
+                  <i class="fa-solid fa-pen-fancy empty-icon"></i>
+                  <h4>Your AI-generated draft will appear here</h4>
+                  <p>Type your prompt and click "Generate Content".</p>
+                </div>
+              </div>
+
+              <div class="output-footer border-top">
+                <div class="meta-item"><i class="fa-solid fa-font"></i> Words: <span id="word-count">0</span></div>
+                <div class="meta-item"><i class="fa-solid fa-clock"></i> Est. Read: <span id="read-time">0 min</span></div>
+                <div class="meta-item"><i class="fa-solid fa-bolt"></i> Tokens Used: <span id="tokens-used">0</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- AI IMAGE GENERATOR VIEW -->
+        <section id="view-image-studio" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title"><i class="fa-solid fa-wand-magic-sparkles gradient-icon-pink"></i> Real AI Image Studio</h1>
+              <p class="page-subtitle">Generate real 8K high-resolution custom artwork using Pollinations AI & Diffusion.</p>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <div class="glass-card studio-controls">
+              
+              <div class="form-group">
+                <div class="label-with-action">
+                  <label><i class="fa-solid fa-image"></i> Art Prompt Description</label>
+                  <button id="enhance-image-prompt-btn" class="btn-text text-pink"><i class="fa-solid fa-sparkles"></i> Enhance Prompt</button>
+                </div>
+                <textarea id="image-prompt-input" class="form-textarea" rows="4" placeholder="e.g. Cyberpunk neon-lit street in Tokyo 2099, futuristic rain reflection, hyper-realistic, 8k resolution..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-palette"></i> Art Style Preset</label>
+                <div class="style-grid">
+                  <button class="style-chip active" data-style="cyberpunk">
+                    <i class="fa-solid fa-city"></i> Cyberpunk
+                  </button>
+                  <button class="style-chip" data-style="cinematic">
+                    <i class="fa-solid fa-film"></i> Cinematic
+                  </button>
+                  <button class="style-chip" data-style="render3d">
+                    <i class="fa-solid fa-cubes"></i> 3D Octane
+                  </button>
+                  <button class="style-chip" data-style="anime">
+                    <i class="fa-solid fa-dragon"></i> Anime Art
+                  </button>
+                  <button class="style-chip" data-style="oilpainting">
+                    <i class="fa-solid fa-brush"></i> Oil Painting
+                  </button>
+                  <button class="style-chip" data-style="minimalist">
+                    <i class="fa-solid fa-shapes"></i> Vector Minimal
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-crop-simple"></i> Aspect Ratio</label>
+                <div class="ratio-grid">
+                  <button class="ratio-chip active" data-ratio="1:1">
+                    <div class="ratio-box ratio-1-1"></div>
+                    <span>1:1 Square</span>
+                  </button>
+                  <button class="ratio-chip" data-ratio="16:9">
+                    <div class="ratio-box ratio-16-9"></div>
+                    <span>16:9 Landscape</span>
+                  </button>
+                  <button class="ratio-chip" data-ratio="9:16">
+                    <div class="ratio-box ratio-9-16"></div>
+                    <span>9:16 Story</span>
+                  </button>
+                  <button class="ratio-chip" data-ratio="4:3">
+                    <div class="ratio-box ratio-4-3"></div>
+                    <span>4:3 Standard</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label><i class="fa-solid fa-dice"></i> Seed</label>
+                  <input type="number" id="image-seed-input" class="form-input" placeholder="Random (-1)" value="-1">
+                </div>
+              </div>
+
+              <button id="generate-image-btn" class="btn btn-pink-gradient btn-lg w-100 mt-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Render Real 8K Artwork (350 Credits)
+              </button>
+            </div>
+
+            <div class="glass-card studio-output flex-column">
+              <div class="card-header border-bottom">
+                <h3>Real Artwork Result Preview</h3>
+                <div id="image-action-btns" class="output-actions hidden">
+                  <button id="download-img-btn" class="btn btn-sm btn-dark"><i class="fa-solid fa-download"></i> Download Image</button>
+                </div>
+              </div>
+
+              <div id="image-preview-wrapper" class="image-preview-wrapper">
+                <div class="empty-state">
+                  <i class="fa-solid fa-image empty-icon icon-pink"></i>
+                  <h4>No Artwork Rendered Yet</h4>
+                  <p>Type a custom prompt, pick an art style, and click render!</p>
+                </div>
+              </div>
+
+              <div class="recent-gallery-section border-top mt-3">
+                <div class="gallery-header">
+                  <h4><i class="fa-solid fa-images"></i> Saved Artworks Gallery</h4>
+                </div>
+                <div id="image-gallery-grid" class="image-gallery-grid">
+                  <!-- Injected dynamically -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- AI CODE ASSISTANT VIEW -->
+        <section id="view-code-assistant" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title"><i class="fa-solid fa-code gradient-icon-emerald"></i> AI Code Assistant</h1>
+              <p class="page-subtitle">Write, refactor, debug, and explain full code modules across 10+ languages.</p>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <div class="glass-card studio-controls">
+              
+              <div class="form-group">
+                <label><i class="fa-solid fa-code"></i> Target Language / Framework</label>
+                <select id="code-lang-select" class="form-select">
+                  <option value="react">React / JSX</option>
+                  <option value="javascript">JavaScript (Node / ES6)</option>
+                  <option value="python">Python 3.12</option>
+                  <option value="htmlcss">HTML5 & CSS3</option>
+                  <option value="sql">SQL / PostgreSQL</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fa-solid fa-terminal"></i> Code Prompt Instructions</label>
+                <textarea id="code-prompt-input" class="form-textarea" rows="5" placeholder="e.g. Build an interactive dark mode toggle component in React with local state persistence..."></textarea>
+              </div>
+
+              <button id="generate-code-btn" class="btn btn-emerald-gradient btn-lg w-100 mt-3">
+                <i class="fa-solid fa-code"></i> Generate Code (180 Credits)
+              </button>
+            </div>
+
+            <div class="glass-card studio-output">
+              <div class="card-header border-bottom">
+                <div class="output-header-left">
+                  <span id="code-lang-badge" class="badge badge-emerald">React / JSX</span>
+                </div>
+                <div class="output-actions">
+                  <button id="copy-code-btn" class="btn btn-sm btn-dark"><i class="fa-regular fa-copy"></i> Copy Code</button>
+                </div>
+              </div>
+
+              <div id="code-output-container" class="code-editor-box">
+                <div class="empty-state">
+                  <i class="fa-solid fa-terminal empty-icon icon-emerald"></i>
+                  <h4>Code Assistant Ready</h4>
+                  <p>Specify instructions and generate clean code modules.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- USAGE ANALYTICS VIEW -->
+        <section id="view-analytics" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title"><i class="fa-solid fa-chart-line gradient-icon"></i> Usage Analytics</h1>
+              <p class="page-subtitle">Track your credit balance and generation statistics in real-time.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid mb-4">
+            <div class="stat-card">
+              <span class="stat-label">Total Monthly Credits</span>
+              <h3 class="stat-value">10,000</h3>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Credits Remaining</span>
+              <h3 class="stat-value text-indigo" id="analytics-remaining-val">10,000</h3>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="glass-card flex-2">
+              <div class="card-header">
+                <h3>Credit Consumption Chart</h3>
+              </div>
+              <div class="canvas-wrapper p-3">
+                <canvas id="analytics-breakdown-chart" height="240"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- PRICING & SUBSCRIPTION VIEW -->
+        <section id="view-pricing" class="view-panel">
+          <div class="pricing-header-center">
+            <span class="badge badge-purple mb-2">FLEXIBLE PLANS</span>
+            <h1 class="page-title">Choose Your AI Plan</h1>
+            <p class="page-subtitle">Get more credits and unlock maximum generation speeds.</p>
+          </div>
+
+          <div class="pricing-cards-grid mt-4">
+            <div class="pricing-card">
+              <div class="plan-header">
+                <h3>Free Starter</h3>
+                <div class="plan-price">$0 <span>/ month</span></div>
+              </div>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check text-emerald"></i> 1,000 Credits / month</li>
+                <li><i class="fa-solid fa-check text-emerald"></i> Standard Text Studio</li>
+              </ul>
+              <button class="btn btn-outline-glow w-100 mt-4" disabled>Free Tier</button>
+            </div>
+
+            <div class="pricing-card featured">
+              <div class="popular-ribbon">MOST POPULAR</div>
+              <div class="plan-header">
+                <h3>Pro Creator</h3>
+                <div class="plan-price">$29 <span>/ month</span></div>
+              </div>
+              <ul class="plan-features">
+                <li><i class="fa-solid fa-check text-emerald"></i> 10,000 Credits / month</li>
+                <li><i class="fa-solid fa-check text-emerald"></i> Full Text & Real 8K Image API</li>
+                <li><i class="fa-solid fa-check text-emerald"></i> Full Code Assistant Suite</li>
+              </ul>
+              <button class="btn btn-gradient w-100 mt-4">Active Plan</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- HISTORY VIEW -->
+        <section id="view-history" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title"><i class="fa-solid fa-clock-rotate-left gradient-icon"></i> Database History Logs</h1>
+              <p class="page-subtitle">All your past generations saved permanently in the backend database.</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-3">
+            <div class="table-responsive">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Title / Prompt</th>
+                    <th>Model</th>
+                    <th>Tokens</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="full-history-tbody">
+                  <!-- Injected via JS from Express API -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- AUTHENTICATION MODAL (REGISTER / LOGIN) -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-content glass-card" style="max-width: 420px;">
+      <button class="modal-close-btn" id="close-auth-modal"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div id="login-form-view">
+        <h2 class="text-center mb-2"><i class="fa-solid fa-brain gradient-icon"></i> Sign In to NexusAI</h2>
+        <p class="text-center text-muted text-xs mb-4">Enter your credentials to access your real credits and history.</p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="login-email" class="form-input" placeholder="alex@nexusai.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-gradient w-100 mt-3" id="login-submit-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+        </form>
+
+        <p class="text-center text-xs text-muted mt-3">
+          Don't have an account? <a href="#" id="switch-to-register" class="text-indigo">Register for 10k Credits</a>
+        </p>
+      </div>
+
+      <div id="register-form-view" class="hidden">
+        <h2 class="text-center mb-2"><i class="fa-solid fa-user-plus gradient-icon"></i> Create NexusAI Account</h2>
+        <p class="text-center text-muted text-xs mb-4">Get 10,000 free starting credits immediately!</p>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" class="form-input" placeholder="Alex Rivera" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="reg-email" class="form-input" placeholder="alex@nexusai.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="reg-password" class="form-input" placeholder="Minimum 6 characters" required>
+          </div>
+          <button type="submit" class="btn btn-gradient w-100 mt-3" id="register-submit-btn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Register Account
+          </button>
+        </form>
+
+        <p class="text-center text-xs text-muted mt-3">
+          Already have an account? <a href="#" id="switch-to-login" class="text-indigo">Sign In</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
