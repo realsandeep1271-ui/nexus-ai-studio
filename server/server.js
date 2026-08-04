@@ -22,7 +22,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/history', historyRoutes);
 
-// Health check endpoint
+// Health check endpoint for Render Cloud
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'NexusAI Production Server', time: new Date().toISOString() });
 });
@@ -32,15 +32,22 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../index.html'));
 });
 
-// Start Server
-app.listen(PORT, () => {
+// Global Process Handlers to prevent container exits
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err.message);
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection:', reason);
+});
+
+// Start Server - Bind explicitly to 0.0.0.0 for Render
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`
   ======================================================
   🤖 NEXUS AI PRODUCTION BACKEND SERVER IS RUNNING
   ======================================================
-  🌐 Server URL:     http://localhost:${PORT}
-  🔑 Auth Endpoints: http://localhost:${PORT}/api/auth
-  🎨 Real AI APIs:   http://localhost:${PORT}/api/ai
+  🌐 Listening on: 0.0.0.0:${PORT}
   ======================================================
   `);
 });
