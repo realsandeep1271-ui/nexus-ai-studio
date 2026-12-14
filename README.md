@@ -69,6 +69,29 @@ npx serve .
 
 ---
 
+### Option 3: Full-stack mode (auth, credits, history)
+
+The Express backend issues JWTs, meters credits and persists generation history in SQLite.
+
+```bash
+npm ci
+cp .env.example .env     # set JWT_SECRET and OPENAI_API_KEY
+npm start                # http://localhost:5000
+```
+
+The schema is created automatically on first start. `server/nexus_database.sqlite` is local-only and gitignored.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `POST` | `/api/auth/register` | Create an account (bcrypt password hash) |
+| `POST` | `/api/auth/login` | Exchange credentials for a JWT |
+| `GET` | `/api/auth/me` | Current user + remaining credits |
+| `POST` | `/api/ai/text` · `/api/ai/image` · `/api/ai/code` | Generate content |
+| `GET` | `/api/history` | Authenticated generation history |
+| `GET` | `/api/health` | Liveness probe |
+
+---
+
 ## 🐙 Step-by-Step GitHub Upload Guide
 
 Follow these commands to push this project directly to your GitHub account:
